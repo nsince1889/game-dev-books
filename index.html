@@ -93,6 +93,7 @@ footer strong{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.cv{transition:none}a.bk:hover .cv{transform:none}}
 @media(max-width:600px){header nav{margin-left:0}.hd .nav{display:none}}
 </style>
+<script data-goatcounter="https://nsince1889.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -146,7 +147,7 @@ return`<div class="cv" style="--c:${g[2]}"><small>${esc(g[0])}</small><strong>${
 function card(b){const fut=b.d&&b.d>TODAY;const shop=b.u?(b.u.includes('booth.pm')?'BOOTH':b.u.includes('amazon.co.jp')?'Amazon':'販売元のサイト'):'';
 const m=`<span class="m">${fut?'<span class="tag">予約</span>':''}${esc(fmt(b.d))}${shop==='BOOTH'?' <span class="tag alt">BOOTH</span>':''}</span>`;
 const inner=`${cover(b)}<span class="t">${esc(b.t)}</span>${m}`;
-return b.u?`<a class="bk" href="${esc(b.u)}" target="_blank" rel="noopener sponsored" title="${esc(b.t)}（${shop}で見る）">${inner}</a>`:`<div class="bk" title="${esc(b.t)}">${inner}</div>`}
+return b.u?`<a class="bk" data-i="${b.i}" href="${esc(b.u)}" target="_blank" rel="noopener sponsored" title="${esc(b.t)}（${shop}で見る）">${inner}</a>`:`<div class="bk" title="${esc(b.t)}">${inner}</div>`}
 const cmp={new:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.i-b.i,old:(a,b)=>(a.d||'9999').localeCompare(b.d||'9999')||a.i-b.i,title:(a,b)=>a.t.localeCompare(b.t,'ja')};
 const sorted=list=>[...list].sort(cmp[st.sort]);
 
@@ -182,6 +183,9 @@ const step=d=>{const f=$('face'),w=f.firstElementChild?f.firstElementChild.getBo
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('face').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
 addEventListener('hashchange',route);
+// アクセス計測（GoatCounter）: 本のリンクを押したら本ごとに数える
+document.addEventListener('click',e=>{const a=e.target.closest('a.bk[data-i]');if(!a)return;const b=B[+a.dataset.i];const gc=window.goatcounter;
+  if(b&&gc&&typeof gc.count==='function')gc.count({path:'book/'+(b.a||('row'+b.i)),title:b.t,event:true})});
 
 const hot=window.claude&&window.claude.hot;
 function snap(){if(hot&&hot.snapshot)hot.snapshot(()=>({q:st.q,sort:st.sort,shelf:st.shelf}))}
