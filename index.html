@@ -29,6 +29,9 @@ header p{margin:0;font-size:15px;opacity:.92}
 header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 header nav a{color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.55);font-size:15px}
 header nav a:hover,header nav a:focus-visible{background:#fff;color:var(--sign);outline:none}
+header nav .lang{font:inherit;font-weight:900;font-size:15px;cursor:pointer;padding:10px 18px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--sign);display:inline-flex;align-items:center;gap:7px}
+header nav .lang svg{width:18px;height:18px;flex:none}
+header nav .lang:hover,header nav .lang:focus-visible{background:transparent;color:#fff;outline:none}
 /* 新刊 */
 #new{background:var(--wall);padding-block:clamp(22px,3.5vw,44px) 0}
 .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
@@ -97,30 +100,30 @@ footer strong{color:var(--ink)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1 class="logo"><svg viewBox="0 0 12 10" aria-hidden="true"><path fill="#fff" d="M1 1h4v8H1zM6 2h2v7H6zM9 1h2v8H9z"/><path fill="#d9362a" d="M2 3h2v1H2zM9.5 3h1v1h-1z"/></svg>ゲーム開発書店</h1>
-<nav><a href="#new">新刊</a><a href="#shelves">棚から探す</a></nav>
+<h1 class="logo"><svg viewBox="0 0 12 10" aria-hidden="true"><path fill="#fff" d="M1 1h4v8H1zM6 2h2v7H6zM9 1h2v8H9z"/><path fill="#d9362a" d="M2 3h2v1H2zM9.5 3h1v1h-1z"/></svg><span data-t="site">ゲーム開発書店</span></h1>
+<nav><a href="#new" data-t="navNew">新刊</a><a href="#shelves" data-t="navShelves">棚から探す</a><button type="button" class="lang" id="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span id="langl" lang="en">English</span></button></nav>
 </div></header>
 
 <section id="new" class="band" aria-labelledby="newh"><div class="wrap">
-<div class="hd"><h2 id="newh">新刊コーナー</h2><span id="newn"></span>
-<div class="nav"><button class="arrow" id="prev" aria-label="前へ">‹</button><button class="arrow" id="next" aria-label="次へ">›</button></div></div>
-<div class="face" id="face" tabindex="0" aria-label="新刊"></div>
+<div class="hd"><h2 id="newh" data-t="newh">新刊コーナー</h2><span id="newn"></span>
+<div class="nav"><button class="arrow" id="prev" aria-label="前へ" data-ta="prev">‹</button><button class="arrow" id="next" aria-label="次へ" data-ta="next">›</button></div></div>
+<div class="face" id="face" tabindex="0" aria-label="新刊" data-ta="face"></div>
 <div class="board"></div>
 </div></section>
 
 <div id="bar" class="band"><div class="wrap">
 <div class="row1">
-<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg><input id="q" type="search" placeholder="書名で探す" aria-label="書名で探す" autocomplete="off"></label>
-<select id="sort" aria-label="並べ替え"><option value="new">新しい順</option><option value="old">古い順</option><option value="title">書名順</option></select>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg><input id="q" type="search" placeholder="書名で探す" aria-label="書名で探す" data-ta="q" autocomplete="off"></label>
+<select id="sort" aria-label="並べ替え" data-ta="sort"><option value="new" data-t="sNew">新しい順</option><option value="old" data-t="sOld">古い順</option><option value="title" data-t="sTitle">書名順</option></select>
 </div>
-<div class="chips" id="chips" role="toolbar" aria-label="棚"></div>
+<div class="chips" id="chips" role="toolbar" aria-label="棚" data-ta="chips"></div>
 </div></div>
 
 <main id="shelves" class="band"><div class="wrap" id="main"></div></main>
 
 <footer class="band"><div class="wrap">
-<p><strong>Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</strong></p>
-<p>このページの書籍リンクにはAmazonアソシエイト・プログラムのリンクが含まれます。同人誌はBOOTH、一部の雑誌は出版社の販売ページにつながります。</p>
+<p><strong data-t="disc1">Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</strong></p>
+<p data-t="disc2">このページの書籍リンクにはAmazonアソシエイト・プログラムのリンクが含まれます。同人誌はBOOTH、一部の雑誌は出版社の販売ページにつながります。</p>
 <p id="stamp"></p>
 </div></footer>
 
@@ -134,36 +137,64 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const now=new Date(),TODAY=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 const norm=s=>s.normalize('NFKC').toLowerCase();
 B.forEach(b=>b.k=norm(b.t));
+// 言語切り替え（日本語/English）。書名は原題のまま。掲載日を変えるときは LISTED を書き換える
+const LISTED='2027-01-02';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SHELF_EN={gd:'Game Design (Japanese)',gden:'Game Design (English)',level:'Level Design',system:'Systems Design',narrative:'Narrative Design',action:'Action Design',ui:'UI',ux:'UX',pm:'Project Management',qa:'QA',intro:'Intro to Game Dev',eng:'Engineering',art:'Visual Arts',kenchiku:'Kenchiku Chishiki (architecture magazine)',cgworld:'CGWORLD',audio:'Audio',engine:'Game Engines',study:'Game Studies',history:'Game History',continue:'CONTINUE (magazine)',gamelab:'Game Lab (magazine)',catalog:'Catalogs & Art Books',perfect:'Perfect Catalog Series',biz:'Business & Production',ref:'Creative References',ruigo:'Thesaurus Series',ffiles:'F-Files Series',other:'Other'};
+const T={
+ja:{site:'ゲーム開発書店',navNew:'新刊',navShelves:'棚から探す',newh:'新刊コーナー',prev:'前へ',next:'次へ',face:'新刊',q:'書名で探す',sort:'並べ替え',sNew:'新しい順',sOld:'古い順',sTitle:'書名順',chips:'棚',
+ disc1:'Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。',disc2:'このページの書籍リンクにはAmazonアソシエイト・プログラムのリンクが含まれます。同人誌はBOOTH、一部の雑誌は出版社の販売ページにつながります。',
+ all:'すべての棚',n:x=>x+'冊',more:'棚をぜんぶ見る',pre:'予約',shopPub:'販売元のサイト',view:s=>`（${s}で見る）`,hits:(q,n)=>(q?`「${q}」で `:'')+n+'冊',pager:n=>`もっと見る（残り${n}冊）`,
+ empty:'この条件の本は見つかりませんでした。別のことばで探すか、棚を「すべての棚」に戻してください。',
+ stamp:()=>{const p=LISTED.split('-');return`掲載リストは${p[0]}年${+p[1]}月${+p[2]}日時点のものです。発売日は書店サイトなどで調べた値で、予約中の本は変わることがあります。`},
+ date:d=>{const p=d.split('-');return p[0]+'年'+(p[1]?(+p[1])+'月':'')+(p[2]?(+p[2])+'日':'')},
+ toggle:'English',toggleLang:'en',title:'ゲーム開発書店'},
+en:{site:'Game Dev Bookstore',navNew:'New',navShelves:'Shelves',newh:'New Releases',prev:'Previous',next:'Next',face:'New releases',q:'Search by title',sort:'Sort',sNew:'Newest first',sOld:'Oldest first',sTitle:'By title',chips:'Shelves',
+ disc1:'As an Amazon Associate, this site earns from qualifying purchases.',disc2:'Book links on this page include Amazon Associates links. Doujinshi link to BOOTH, and some magazines link to their publisher\'s store.',
+ all:'All shelves',n:x=>x+(x===1?' book':' books'),more:'See all',pre:'Pre-order',shopPub:'the publisher\'s site',view:s=>` (view on ${s})`,hits:(q,n)=>n+(n===1?' book':' books')+(q?` for "${q}"`:''),pager:n=>`Show more (${n} left)`,
+ empty:'No books match. Try different words, or switch back to All shelves.',
+ stamp:()=>{const p=LISTED.split('-');return`List as of ${MONL[+p[1]-1]} ${+p[2]}, ${p[0]}. Release dates come from bookstore sites and other sources; dates for pre-order titles may change. Book titles are shown in their original language.`},
+ date:d=>{const p=d.split('-');return p[2]?`${MON[+p[1]-1]} ${+p[2]}, ${p[0]}`:p[1]?`${MON[+p[1]-1]} ${p[0]}`:p[0]},
+ toggle:'日本語',toggleLang:'ja',title:'Game Dev Bookstore'}};
+let LANG='ja';
+try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='ja')LANG=u;else{const s=localStorage.getItem('gds-lang');if(s==='en'||s==='ja')LANG=s}}catch(e){}
+const L=()=>T[LANG];
+const gname=g=>LANG==='en'&&SHELF_EN[g[1]]||g[0];
+function applyLang(){const t=L();document.documentElement.lang=LANG;document.title=t.title;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]});
+  document.querySelectorAll('[data-ta]').forEach(el=>{const v=t[el.dataset.ta];el.setAttribute('aria-label',v);if(el.id==='q')el.placeholder=v});
+  $('langl').textContent=t.toggle;$('langl').lang=t.toggleLang;$('lang').setAttribute('aria-label',LANG==='en'?'日本語で表示':'Show in English');
+  $('stamp').textContent=t.stamp()}
 let covers=false;
 const st={q:'',sort:'new',shelf:'all',lim:60};
 try{const s=localStorage.getItem('gds-sort');if(s)st.sort=s}catch(e){}
 
-const fmt=d=>{if(!d)return'';const p=d.split('-');return p[0]+'年'+(p[1]?(+p[1])+'月':'')+(p[2]?(+p[2])+'日':'')};
+const fmt=d=>d?L().date(d):'';
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
 function sprite(s){let h=hash(s),r='';for(let y=0;y<7;y++)for(let x=0;x<3;x++){h=Math.imul(h^(h>>>13),1597334677)>>>0;if(h%100<48){r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;if(x<2)r+=`<rect x="${4-x}" y="${y}" width="1" height="1"/>`}}return`<svg viewBox="0 0 5 7" fill="#fff" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 function cover(b){const g=G[b.g];const img=covers&&b.a?`<img loading="lazy" alt="" src="https://images-na.ssl-images-amazon.com/images/P/${encodeURIComponent(b.a)}.09.LZZZZZZZ.jpg" data-img>`:'';
-return`<div class="cv" style="--c:${g[2]}"><small>${esc(g[0])}</small><strong>${esc(b.t)}</strong>${sprite(b.t)}${img}</div>`}
-function card(b){const fut=b.d&&b.d>TODAY;const shop=b.u?(b.u.includes('booth.pm')?'BOOTH':b.u.includes('amazon.co.jp')?'Amazon':'販売元のサイト'):'';
-const m=`<span class="m">${fut?'<span class="tag">予約</span>':''}${esc(fmt(b.d))}${shop==='BOOTH'?' <span class="tag alt">BOOTH</span>':''}</span>`;
+return`<div class="cv" style="--c:${g[2]}"><small>${esc(gname(g))}</small><strong>${esc(b.t)}</strong>${sprite(b.t)}${img}</div>`}
+function card(b){const fut=b.d&&b.d>TODAY;const shop=b.u?(b.u.includes('booth.pm')?'BOOTH':b.u.includes('amazon.co.jp')?'Amazon':L().shopPub):'';
+const m=`<span class="m">${fut?`<span class="tag">${L().pre}</span>`:''}${esc(fmt(b.d))}${shop==='BOOTH'?' <span class="tag alt">BOOTH</span>':''}</span>`;
 const inner=`${cover(b)}<span class="t">${esc(b.t)}</span>${m}`;
-return b.u?`<a class="bk" data-i="${b.i}" href="${esc(b.u)}" target="_blank" rel="noopener sponsored" title="${esc(b.t)}（${shop}で見る）">${inner}</a>`:`<div class="bk" title="${esc(b.t)}">${inner}</div>`}
+return b.u?`<a class="bk" data-i="${b.i}" href="${esc(b.u)}" target="_blank" rel="noopener sponsored" title="${esc(b.t)}${esc(L().view(shop))}">${inner}</a>`:`<div class="bk" title="${esc(b.t)}">${inner}</div>`}
 const cmp={new:(a,b)=>(b.d||'').localeCompare(a.d||'')||a.i-b.i,old:(a,b)=>(a.d||'9999').localeCompare(b.d||'9999')||a.i-b.i,title:(a,b)=>a.t.localeCompare(b.t,'ja')};
 const sorted=list=>[...list].sort(cmp[st.sort]);
 
 function chips(){const n=G.map((g,i)=>B.filter(b=>b.g===i).length);
-$('chips').innerHTML=`<button data-s="all" aria-pressed="${st.shelf==='all'}">すべての棚 <b>${B.length}</b></button>`+G.map((g,i)=>n[i]?`<button data-s="${g[1]}" style="--c:${g[2]}" aria-pressed="${st.shelf===g[1]}"><i></i>${esc(g[0])} <b>${n[i]}</b></button>`:'').join('')}
-function newShelf(){const L=sorted(B.filter(b=>b.n)).sort(cmp.new);$('newn').textContent=L.length+'冊';$('face').innerHTML=L.map(card).join('')}
+$('chips').innerHTML=`<button data-s="all" aria-pressed="${st.shelf==='all'}">${esc(L().all)} <b>${B.length}</b></button>`+G.map((g,i)=>n[i]?`<button data-s="${g[1]}" style="--c:${g[2]}" aria-pressed="${st.shelf===g[1]}"><i></i>${esc(gname(g))} <b>${n[i]}</b></button>`:'').join('')}
+function newShelf(){const L=sorted(B.filter(b=>b.n)).sort(cmp.new);$('newn').textContent=T[LANG].n(L.length);$('face').innerHTML=L.map(card).join('')}
 function render(){
   const gi=G.findIndex(g=>g[1]===st.shelf),q=norm(st.q.trim());
   let html='';
   if(gi<0&&!q){
     html=G.map((g,i)=>{const L=sorted(B.filter(b=>b.g===i));if(!L.length)return'';
-      return`<section class="shelf" style="--c:${g[2]}"><div class="hd"><h3><i></i>${esc(g[0])}</h3><span>${L.length}冊</span><a class="more" href="#shelf-${g[1]}">棚をぜんぶ見る</a></div><div class="strip">${L.slice(0,14).map(card).join('')}</div><div class="board"></div></section>`}).join('');
+      return`<section class="shelf" style="--c:${g[2]}"><div class="hd"><h3><i></i>${esc(gname(g))}</h3><span>${T[LANG].n(L.length)}</span><a class="more" href="#shelf-${g[1]}">${T[LANG].more}</a></div><div class="strip">${L.slice(0,14).map(card).join('')}</div><div class="board"></div></section>`}).join('');
   }else{
     let L=B.filter(b=>(gi<0||b.g===gi)&&(!q||b.k.includes(q)));L=sorted(L);
-    const title=gi<0?'すべての棚':G[gi][0];
-    html=`<div class="hd"><h2>${esc(title)}</h2></div><p class="sum">${q?`「${esc(st.q.trim())}」で `:''}${L.length}冊</p>`+
-      (L.length?`<div class="grid">${L.slice(0,st.lim).map(card).join('')}</div>`+(L.length>st.lim?`<div class="pager"><button id="more">もっと見る（残り${L.length-st.lim}冊）</button></div>`:''):`<p class="empty">この条件の本は見つかりませんでした。別のことばで探すか、棚を「すべての棚」に戻してください。</p>`);
+    const t=T[LANG],title=gi<0?t.all:gname(G[gi]);
+    html=`<div class="hd"><h2>${esc(title)}</h2></div><p class="sum">${esc(t.hits(st.q.trim(),L.length))}</p>`+
+      (L.length?`<div class="grid">${L.slice(0,st.lim).map(card).join('')}</div>`+(L.length>st.lim?`<div class="pager"><button id="more">${esc(t.pager(L.length-st.lim))}</button></div>`:''):`<p class="empty">${esc(t.empty)}</p>`);
   }
   $('main').innerHTML=html;
   const mb=$('more');if(mb)mb.onclick=()=>{st.lim+=60;render()};
@@ -182,6 +213,9 @@ const step=d=>{const f=$('face'),w=f.firstElementChild?f.firstElementChild.getBo
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('face').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
 addEventListener('hashchange',route);
+$('lang').addEventListener('click',()=>{LANG=LANG==='ja'?'en':'ja';try{localStorage.setItem('gds-lang',LANG)}catch(e){}
+  try{const u=new URL(location.href);if(LANG==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
+  applyLang();newShelf();chips();render();fixImgs($('face'))});
 // アクセス計測（GoatCounter）: 本のリンクを押したら本ごとに数える
 document.addEventListener('click',e=>{const a=e.target.closest('a.bk[data-i]');if(!a)return;const b=B[+a.dataset.i];const gc=window.goatcounter;
   if(b&&gc&&typeof gc.count==='function')gc.count({path:'book/'+(b.a||('row'+b.i)),title:b.t,event:true})});
@@ -189,8 +223,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.bk[data-i]');i
 const hot=window.claude&&window.claude.hot;
 function snap(){if(hot&&hot.snapshot)hot.snapshot(()=>({q:st.q,sort:st.sort,shelf:st.shelf}))}
 function start(d){d=d||{};if(typeof d.q==='string'){st.q=d.q;$('q').value=d.q}if(d.sort&&cmp[d.sort]){st.sort=d.sort;$('sort').value=d.sort}if(d.shelf&&(d.shelf==='all'||G.some(g=>g[1]===d.shelf)))st.shelf=d.shelf;
-  $('stamp').textContent='掲載リストは2027年1月2日時点のものです。発売日は書店サイトなどで調べた値で、予約中の本は変わることがあります。';
-  newShelf();chips();render();route();snap();
+  applyLang();newShelf();chips();render();route();snap();
   // 外部の書影が読めるところでは本物の表紙に差し替える
   const p=new Image();let done=false;const fin=ok=>{if(done)return;done=true;if(ok){covers=true;newShelf();render();fixImgs($('face'))}};
   p.onload=()=>fin(p.naturalWidth>20);p.onerror=()=>fin(false);setTimeout(()=>fin(false),5000);
